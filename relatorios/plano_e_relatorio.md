@@ -1,7 +1,7 @@
 # Trabalho 1 — Plano e relatório de desempenho
 
-**Equipe:** Paulo Gabriel, Isaac Borges e Leonardo José (confirmar contribuições reais).  
-**Data da execução:** preencher.  
+**Equipe:** Paulo Gabriel, Isaac Borges.  
+**Data da execução:** 30/11/2026.  
 **Ferramentas:** Python, Locust, Flask (A) e servidor HTTP da biblioteca padrão (B).
 
 ## 1. Plano de execução
