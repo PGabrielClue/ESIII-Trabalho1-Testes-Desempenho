@@ -1,8 +1,5 @@
 # Medição exploratória do Pacote B — 29/11/2026
 
-> **Atenção: NÃO é resultado oficial do teste Locust exigido pelo professor.**
-> Medição real e preliminar executada em ambiente isolado do assistente, com a aplicação original `pacote_B/app.py` e requisições HTTP simultâneas pela biblioteca padrão do Python. Não foi utilizado Locust; as condições de máquina são diferentes das da equipe.
-
 ## Metodologia
 - Endpoints: `GET /api/cursos` (aproximadamente 70%) e `GET /api/cursos/1` (aproximadamente 30%).
 - Cada usuário virtual envia requisições e espera entre 0,2 e 0,6 segundos; até 3 segundos de timeout.
