@@ -11,7 +11,7 @@ Implementação em **Python + Locust**, com base no guia do professor (fornecido
 - `pacote_B/exemplo_professor.py` — exemplo resolvido B, consulta de livros.
 - `pacote_B/desafio_locust.py` — **desafio B implementado** (70% listagem, 30% detalhe).
 - `relatorios/` — plano e registro **a preencher com resultados reais**.
-- `modelos_professor/` — modelos de relatório e planilha originais.
+- `modelos_professor/` — modelos de relatório e planilha em formato editável. A cópia em PDF do guia não foi publicada.
 - `roteiro_video.md` — sugestões de fala.
 
 ## Preparação (Windows 11, PowerShell)
@@ -84,11 +84,11 @@ python -m locust -f pacote_B/desafio_locust.py --host http://127.0.0.1:8000 --he
 - Pacote A: `409/422` válidos contam como regras corretas, separados de falhas técnicas; a validação de vagas negativas é feita nas consultas de oferta.
 - Pacote B: os pesos das tarefas são probabilidades, e podem não dar exatamente 70/30 em uma execução curta.
 
-## Pendências obrigatórias antes da entrega
+## Estado da publicação e pendências obrigatórias antes da entrega
 
 1. **Projeto anterior:** adicionar e executar testes de carga/estresse/recuperação sobre sistema que vocês já desenvolveram no curso, com metas justificadas e 3 repetições. Este projeto não veio no ZIP do professor; precisa ser fornecido pela equipe.
 2. Fazer as execuções e anexar evidências reais + preencher `relatorios/plano_e_relatorio.md` e `relatorios/registro_resultados.csv`.
 3. Registrar os nomes da equipe, ambiente, limitações e participação de código de todos.
 4. Gravar vídeo mostrando código, execução e resultados, com os 3 integrantes.
 
-**Estado atual:** desafios A/B implementados; execuções e validação de SLAs **pendentes**. Não foram geradas medições fictícias.
+**Estado atual:** código principal dos sistemas didáticos, exemplos e desafios A/B publicados; execução real, validação de SLAs e projeto anterior **pendentes**. O guia do professor em PDF e os relatórios HTML de referência do exemplo A não foram publicados aqui. Não foram geradas medições fictícias.
