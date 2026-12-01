@@ -1,0 +1,5 @@
+
+> mini-prontuario-camadas@1.0.0 db:reset
+> tsx scripts/reset-db.ts
+
+Banco recriado com sucesso: database/prontuario.db

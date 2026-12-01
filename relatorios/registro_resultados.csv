@@ -1,1 +1,34 @@
 cenario,execucao,data,tipo_teste,usuarios,ritmo_r,duracao_s,requisicoes,p50_ms,p95_ms,req_s,falhas_pct,decisao,justificativa
+A_carga_r1,r1,2026-11-30,carga,100,20,120,2726,22.0,3300.0,22.71,0.0,NAO ATENDE,"SLA A: p95 <= 800ms, comprovante <= 1500ms, erros tecnicos < 1%"
+A_carga_r2,r2,2026-11-30,carga,100,20,120,2452,22.0,6200.0,20.41,0.0408,NAO ATENDE,"SLA A: p95 <= 800ms, comprovante <= 1500ms, erros tecnicos < 1%"
+A_carga_r3,r3,2026-11-30,carga,100,20,120,2294,22.0,7500.0,19.11,0.0872,NAO ATENDE,"SLA A: p95 <= 800ms, comprovante <= 1500ms, erros tecnicos < 1%"
+A_estresse_r1,r1,2026-11-30,estresse,400,20,120,5976,22.0,6600.0,49.75,0.8032,NAO ATENDE,"SLA A: p95 <= 800ms, comprovante <= 1500ms, erros tecnicos < 1%"
+A_estresse_r2,r2,2026-11-30,estresse,400,20,120,5719,22.0,10000.0,47.61,5.3856,NAO ATENDE,"SLA A: p95 <= 800ms, comprovante <= 1500ms, erros tecnicos < 1%"
+A_estresse_r3,r3,2026-11-30,estresse,400,20,120,5945,22.0,4700.0,49.49,2.4054,NAO ATENDE,"SLA A: p95 <= 800ms, comprovante <= 1500ms, erros tecnicos < 1%"
+A_pico_r1,r1,2026-11-30,pico,200,20,40,1745,22.0,3100.0,43.58,0.0,NAO ATENDE,"SLA A: p95 <= 800ms, comprovante <= 1500ms, erros tecnicos < 1%"
+A_pico_r2,r2,2026-11-30,pico,200,20,40,1679,22.0,3600.0,41.97,0.0,NAO ATENDE,"SLA A: p95 <= 800ms, comprovante <= 1500ms, erros tecnicos < 1%"
+A_pico_r3,r3,2026-11-30,pico,200,20,40,1630,22.0,3500.0,40.74,0.0,NAO ATENDE,"SLA A: p95 <= 800ms, comprovante <= 1500ms, erros tecnicos < 1%"
+B_carga20_r1,r1,2026-11-30,carga,20,2,90,3901,32.0,33.0,43.8,0.0,ATENDE METRICAS AGREGADAS,SLA B: p95 <= 500ms e falhas <= 1%; recuperacao em 30s nao inferivel de agregado
+B_carga20_r2,r2,2026-11-30,carga,20,2,90,3931,32.0,33.0,44.14,0.0,ATENDE METRICAS AGREGADAS,SLA B: p95 <= 500ms e falhas <= 1%; recuperacao em 30s nao inferivel de agregado
+B_carga20_r3,r3,2026-11-30,carga,20,2,90,3910,32.0,33.0,43.9,0.0,ATENDE METRICAS AGREGADAS,SLA B: p95 <= 500ms e falhas <= 1%; recuperacao em 30s nao inferivel de agregado
+B_estresse100_r1,r1,2026-11-30,estresse,100,10,90,16564,110.0,130.0,185.93,31.1459,OBSERVACAO,Patamar de exploracao ou exemplo; consulte o plano
+B_estresse100_r2,r2,2026-11-30,estresse,100,10,90,16589,110.0,130.0,186.22,31.34,OBSERVACAO,Patamar de exploracao ou exemplo; consulte o plano
+B_estresse100_r3,r3,2026-11-30,estresse,100,10,90,16581,110.0,130.0,186.12,31.2526,OBSERVACAO,Patamar de exploracao ou exemplo; consulte o plano
+B_estresse50_r1,r1,2026-11-30,estresse,50,5,90,9583,37.0,67.0,107.57,0.0,OBSERVACAO,Patamar de exploracao ou exemplo; consulte o plano
+B_estresse50_r2,r2,2026-11-30,estresse,50,5,90,9561,36.0,68.0,107.33,0.0,OBSERVACAO,Patamar de exploracao ou exemplo; consulte o plano
+B_estresse50_r3,r3,2026-11-30,estresse,50,5,90,9639,37.0,69.0,108.2,0.0104,OBSERVACAO,Patamar de exploracao ou exemplo; consulte o plano
+B_inicial_r1,r1,2026-11-30,inicial,1,1,15,31,32.0,33.0,2.24,0.0,OBSERVACAO,Patamar de exploracao ou exemplo; consulte o plano
+B_inicial_r2,r2,2026-11-30,inicial,1,1,15,33,32.0,33.0,2.42,0.0,OBSERVACAO,Patamar de exploracao ou exemplo; consulte o plano
+B_inicial_r3,r3,2026-11-30,inicial,1,1,15,33,32.0,33.0,2.38,0.0,OBSERVACAO,Patamar de exploracao ou exemplo; consulte o plano
+B_recuperacao20_r1,r1,2026-11-30,recuperacao,20,2,90,3907,32.0,33.0,43.86,0.0,ATENDE METRICAS AGREGADAS,SLA B: p95 <= 500ms e falhas <= 1%; recuperacao em 30s nao inferivel de agregado
+B_recuperacao20_r2,r2,2026-11-30,recuperacao,20,2,90,3923,32.0,33.0,44.05,0.0,ATENDE METRICAS AGREGADAS,SLA B: p95 <= 500ms e falhas <= 1%; recuperacao em 30s nao inferivel de agregado
+B_recuperacao20_r3,r3,2026-11-30,recuperacao,20,2,90,3912,32.0,33.0,43.93,0.0,ATENDE METRICAS AGREGADAS,SLA B: p95 <= 500ms e falhas <= 1%; recuperacao em 30s nao inferivel de agregado
+B_ref5_r1,r1,2026-11-30,referencia,5,1,90,1002,32.0,32.0,11.25,0.0,OBSERVACAO,Patamar de exploracao ou exemplo; consulte o plano
+B_ref5_r2,r2,2026-11-30,referencia,5,1,90,1020,32.0,32.0,11.47,0.0,OBSERVACAO,Patamar de exploracao ou exemplo; consulte o plano
+B_ref5_r3,r3,2026-11-30,referencia,5,1,90,1016,32.0,32.0,11.45,0.0,OBSERVACAO,Patamar de exploracao ou exemplo; consulte o plano
+EX_A_carga_r1,r1,ver_log,carga,50,10,120,2768,12.0,71.0,23.05,0.0,VERIFICAR SLAS POR ENDPOINT,Exemplo A: global p95 <= 500ms e falhas <= 1%
+EX_A_estresse_r1,r1,ver_log,estresse,250,25,300,18911,12.0,33.0,62.98,0.0,VERIFICAR SLAS POR ENDPOINT,Exemplo A: global p95 <= 500ms e falhas <= 1%
+EX_B_carga20_r1,r1,ver_log,carga,20,2,90,3929,32.0,33.0,44.12,0.0,OBSERVACAO,Patamar de exploracao ou exemplo; consulte o plano
+PRONTUARIO_continuo_r1,r1,ver_log,carga_estresse_recuperacao,50,10,180,9686,2.0,2.0,53.77,0.0,AVALIAR POR FASE,p95 agregado mistura carga/estresse/recuperacao
+PRONTUARIO_continuo_r2,r2,ver_log,carga_estresse_recuperacao,50,10,180,9717,1.0,2.0,53.94,0.0,AVALIAR POR FASE,p95 agregado mistura carga/estresse/recuperacao
+PRONTUARIO_continuo_r3,r3,ver_log,carga_estresse_recuperacao,50,10,180,9689,1.0,2.0,53.79,0.0,AVALIAR POR FASE,p95 agregado mistura carga/estresse/recuperacao

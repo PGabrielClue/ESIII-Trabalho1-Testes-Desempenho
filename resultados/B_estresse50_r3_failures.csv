@@ -1,0 +1,2 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+GET,GET /api/cursos,CatchResponseError('HTTP 503'),1,2026-11-30T02:33:38Z,2026-11-30T02:33:38Z

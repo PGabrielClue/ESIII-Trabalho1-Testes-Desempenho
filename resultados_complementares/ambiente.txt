@@ -1,0 +1,9 @@
+Runner: Linux / X64
+Python: Python 3.11.18
+Locust: locust 2.47.0 from /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/locust (Python 3.11.18)
+Node: v20.20.2
+NPM: 10.8.2
+CPU virtual: 2
+Memoria: MemTotal:        8122092 kB
+Data UTC: 2026-12-01T23:23:41+00:00
+Servidor e Locust no mesmo runner
