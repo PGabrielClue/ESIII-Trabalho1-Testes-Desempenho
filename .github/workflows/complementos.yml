@@ -44,10 +44,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          mkdir -p _download_oficial
           gh run download 46338036448 \
             --repo "${{ github.repository }}" \
             --name "resultados-locust-ambos-1" \
-            --dir resultados
+            --dir _download_oficial
+          cp -a _download_oficial/. resultados/
+          rm -rf _download_oficial
           test -s resultados/A_carga_r1_stats.csv
           test -s resultados/B_estresse100_r3_stats.csv
           echo "Recuperados $(find resultados -type f | wc -l) arquivos"
