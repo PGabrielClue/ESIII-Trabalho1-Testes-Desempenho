@@ -1,0 +1,184 @@
+name: Completar evidencias e testar exemplos e projeto anterior
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/complementos.yml"
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: esiii-complementos
+  cancel-in-progress: false
+
+jobs:
+  completar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Baixar repositorio deste trabalho
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Preparar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Instalar Locust e Flask
+        run: |
+          python -m pip install -r requirements.txt
+          python -m locust --version
+          mkdir -p resultados resultados_complementares
+
+      - name: Recuperar evidencias OFICIAIS ja medidas
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 46338036448 \
+            --repo "${{ github.repository }}" \
+            --name "resultados-locust-ambos-1" \
+            --dir resultados
+          test -s resultados/A_carga_r1_stats.csv
+          test -s resultados/B_estresse100_r3_stats.csv
+          echo "Recuperados $(find resultados -type f | wc -l) arquivos"
+          echo "Registros originais de uma execucao em 30/11/2026."
+
+      - name: Baixar projeto anterior (snapshot FIXO da equipe)
+        uses: actions/checkout@v4
+        with:
+          repository: Isaac-borges/Atividades-programacao-para-internet-II
+          ref: ca4482609cf2a20442fcd4e3acf86a9bcf649a9b
+          path: _fonte_prontuario
+          persist-credentials: false
+
+      - name: Registrar ambiente
+        run: |
+          {
+            echo "Runner: $RUNNER_OS / $RUNNER_ARCH"
+            echo "Python: $(python --version 2>&1)"
+            echo "Locust: $(python -m locust --version 2>&1)"
+            echo "Node: $(node --version)"
+            echo "NPM: $(npm --version)"
+            echo "CPU virtual: $(nproc)"
+            echo "Memoria: $(grep MemTotal /proc/meminfo)"
+            echo "Data UTC: $(date -u --iso-8601=seconds)"
+            echo "Servidor e Locust no mesmo runner"
+          } > resultados_complementares/ambiente.txt
+
+      - name: Exemplos resolvidos A e B com Locust
+        shell: bash
+        run: |
+          set -euo pipefail
+          python pacote_A/app/app.py > resultados_complementares/servidor_exemplo_A.log 2>&1 &
+          PID_A=$!
+          trap 'kill "$PID_A" 2>/dev/null || true' EXIT
+          for _ in $(seq 1 40); do
+            if curl -fsS http://127.0.0.1:5000/health >/dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:5000/health >/dev/null
+          for tipo in carga estresse; do
+            curl -fsS -X POST http://127.0.0.1:5000/api/admin/reset >/dev/null
+            echo "Exemplo resolvido A: $tipo"
+            TIPO_TESTE="$tipo" python -m locust \
+              -f pacote_A/exemplo_professor/locustfile.py \
+              --host http://127.0.0.1:5000 --headless \
+              --csv "resultados_complementares/EX_A_${tipo}_r1" \
+              --html "resultados_complementares/EX_A_${tipo}_r1.html" \
+              > "resultados_complementares/EX_A_${tipo}_r1.log" 2>&1 \
+              || echo "Exemplo A $tipo: avaliar SLA no log."
+          done
+          kill "$PID_A" 2>/dev/null || true
+          wait "$PID_A" 2>/dev/null || true
+          trap - EXIT
+          python pacote_B/app.py > resultados_complementares/servidor_exemplo_B.log 2>&1 &
+          PID_B=$!
+          trap 'kill "$PID_B" 2>/dev/null || true' EXIT
+          for _ in $(seq 1 40); do
+            if curl -fsS http://127.0.0.1:8000/api/livros >/dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:8000/api/livros >/dev/null
+          curl -fsS -X POST http://127.0.0.1:8000/api/reset >/dev/null
+          python -m locust -f pacote_B/exemplo_professor.py \
+            --host http://127.0.0.1:8000 --headless -u 20 -r 2 -t 90s --stop-timeout 5s \
+            --csv "resultados_complementares/EX_B_carga20_r1" \
+            --html "resultados_complementares/EX_B_carga20_r1.html" \
+            > resultados_complementares/EX_B_carga20_r1.log 2>&1 \
+            || echo "Exemplo B: avaliar falhas no log."
+          kill "$PID_B" 2>/dev/null || true
+          wait "$PID_B" 2>/dev/null || true
+
+      - name: Testar Mini-Prontuario anterior (3 repeticoes)
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp -R _fonte_prontuario/projeto-base-camadas projeto_anterior/mini-prontuario
+          cd projeto_anterior/mini-prontuario
+          npm ci --no-audit --no-fund > ../../resultados_complementares/npm-install.log 2>&1
+          for repeticao in 1 2 3; do
+            npm run db:reset > "../../resultados_complementares/PRONTUARIO_db_reset_r${repeticao}.log" 2>&1
+            ./node_modules/.bin/tsx src/server.ts > "../../resultados_complementares/PRONTUARIO_server_r${repeticao}.log" 2>&1 &
+            pid=$!
+            for _ in $(seq 1 40); do
+              if curl -fsS http://127.0.0.1:3000/api/health >/dev/null; then break; fi
+              sleep 1
+            done
+            curl -fsS http://127.0.0.1:3000/api/health >/dev/null
+            curl -fsS http://127.0.0.1:3000/api/patients | python -c 'import json,sys; assert len(json.load(sys.stdin)) >= 1'
+            echo "Mini-Prontuario: 20 -> 50 -> 20, repeticao $repeticao"
+            python -m locust -f ../../projeto_anterior/locustfile_prontuario.py \
+              --host http://127.0.0.1:3000 --headless \
+              --csv "../../resultados_complementares/PRONTUARIO_continuo_r${repeticao}" \
+              --html "../../resultados_complementares/PRONTUARIO_continuo_r${repeticao}.html" \
+              > "../../resultados_complementares/PRONTUARIO_continuo_r${repeticao}.log" 2>&1
+            kill "$pid" 2>/dev/null || true
+            wait "$pid" 2>/dev/null || true
+            sleep 2
+          done
+          rm -rf node_modules database/*.db database/*.db-journal
+          cd ../..
+          rm -rf _fonte_prontuario
+
+      - name: Consolidar estatisticas
+        if: always()
+        run: |
+          python scripts/consolidar_locust.py
+
+      - name: Publicar arquivos de resultado nos Artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorios-completos-${{ github.run_number }}
+          path: |
+            resultados/
+            resultados_complementares/
+            relatorios/registro_resultados.csv
+            relatorios/complementos_locust.md
+          retention-days: 30
+          if-no-files-found: warn
+
+      - name: Versionar resultados e projeto anterior no GitHub
+        if: success()
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f resultados/
+          git add resultados_complementares/ relatorios/registro_resultados.csv relatorios/complementos_locust.md
+          git add projeto_anterior/mini-prontuario/
+          if ! git diff --cached --quiet; then
+            git commit -m "test: publica evidencias oficiais, exemplos e Mini-Prontuario"
+            git push origin HEAD:main
+          fi
