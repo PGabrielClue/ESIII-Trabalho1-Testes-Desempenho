@@ -92,3 +92,14 @@ python -m locust -f pacote_B/desafio_locust.py --host http://127.0.0.1:8000 --he
 4. Gravar vídeo mostrando código, execução e resultados, com os 3 integrantes.
 
 **Estado atual:** código principal dos sistemas didáticos, exemplos e desafios A/B publicados; execução real, validação de SLAs e projeto anterior **pendentes**. O guia do professor em PDF e os relatórios HTML de referência do exemplo A não foram publicados aqui. Não foram geradas medições fictícias.
+
+## Execuções oficiais e evidências — 2026-12-01
+
+- [Execução oficial de 27 cenários Locust (GitHub Actions #1)](https://github.com/PGabrielClue/ESIII-Trabalho1-Testes-Desempenho/actions/runs/46338036448) — 135.302 requisições e três repetições por cenário dos desafios A e B.
+- [Plano e relatório de desempenho preenchido](relatorios/plano_e_relatorio.md) — hipóteses, parâmetros, interpretação e limitações.
+- [Análise detalhada das execuções dos desafios](relatorios/analise_locust_oficial_2026-11-30.md).
+- [Workflow complementar](.github/workflows/complementos.yml) — baixa os CSVs/HTMLs reais do Actions anterior, executa os exemplos resolvidos e três ciclos contínuos de carga/estresse/recuperação do projeto anterior da equipe, gera `relatorios/registro_resultados.csv` e publica os arquivos de evidência no GitHub.
+- [Plano e código do teste do projeto anterior](projeto_anterior/README.md) — Mini-Prontuário de Programação para Internet II, usando o commit fixo `ca4482609cf2a20442fcd4e3acf86a9bcf649a9b` da equipe.
+- [Execução complementar e situação atual](https://github.com/PGabrielClue/ESIII-Trabalho1-Testes-Desempenho/actions/workflows/complementos.yml). **Verifique o status dessa execução antes de considerar os resultados complementares concluídos.**
+
+Os resultados HTML e CSV oficiais são gerados por execução e só devem ser interpretados como concluídos se os logs comprovarem a medição. O workflow pode encontrar erros no sistema anterior ou em dependências; isso requer correção, não criação de resultados fictícios. O relatório final PDF e a apresentação em vídeo são entregas separadas.
